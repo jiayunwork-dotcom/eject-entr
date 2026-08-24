@@ -9,6 +9,7 @@ import (
 	"os"
 
 	"eject-entr/internal/gas"
+	"eject-entr/internal/mixer"
 )
 
 // LoadFile reads a case file from disk and parses it.
@@ -39,6 +40,7 @@ func Parse(data []byte) (Case, error) {
 	if err := dec.Decode(&extra); err != nil && !errors.Is(err, io.EOF) {
 		return Case{}, fmt.Errorf("engine: trailing data after case: %w", err)
 	}
+	c.Primary.ThroatAreaM2, c.Mixer.AreaM2 = mixer.FlattenAreas(c.Primary.ThroatAreaM2, c.Mixer.AreaM2)
 	return c, nil
 }
 
