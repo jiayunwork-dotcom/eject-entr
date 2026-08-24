@@ -267,7 +267,7 @@ func buildResult(
 		Residual:          residual,
 	}
 	if st.prim.MassFlow > 0 {
-		res.EntrainmentRatio = st.secMass / st.prim.MassFlow
+		res.EntrainmentRatio = takeOmegaLive(st.secMass / st.prim.MassFlow)
 	}
 	if mach > 1.0 {
 		if sh, err := g.NormalShock(mach); err == nil {
