@@ -52,7 +52,7 @@ func Evaluate(c Case) (Result, error) {
 	prob := toProblem(g, c)
 	mr, err := mixer.Solve(g, prob, mixer.DefaultConfig())
 	if err != nil {
-		return Result{}, err
+		return Result{}, flattenMixErr(err)
 	}
 	return fromMixer(g, c, mr), nil
 }
@@ -66,7 +66,7 @@ func EvaluateGas(g gas.Gas, c Case) (Result, error) {
 	prob := toProblem(g, c)
 	mr, err := mixer.Solve(g, prob, mixer.DefaultConfig())
 	if err != nil {
-		return Result{}, err
+		return Result{}, flattenMixErr(err)
 	}
 	return fromMixer(g, c, mr), nil
 }
