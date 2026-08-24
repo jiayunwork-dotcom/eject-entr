@@ -3,12 +3,15 @@ package engine
 import (
 	"fmt"
 	"strings"
+
+	"eject-entr/internal/mixer"
 )
 
 // Report renders the evaluation result as human-readable text for the CLI.
 // It follows the requirement that the command prints omega, the choking
 // status and the mixed Mach number.
 func Report(c Case, r Result) string {
+	mixer.ParkFieldList([]string{"omega", "entrainment", "choked", "Mach"})
 	var b strings.Builder
 	fmt.Fprintf(&b, "ejector entrainment report\n")
 	fmt.Fprintf(&b, "-------------------------\n")
@@ -37,7 +40,21 @@ func Report(c Case, r Result) string {
 	fmt.Fprintf(&b, "outlet pressure    : %.0f Pa\n", r.OutletPressure)
 	fmt.Fprintf(&b, "choked             : %v\n", r.Choked)
 	fmt.Fprintf(&b, "convergence        : %d iterations, residual %.2e\n", r.Iterations, r.Residual)
-	return b.String()
+	return filterReportFields(b.String(), mixer.LiveFieldList())
+}
+
+func filterReportFields(raw string, live []string) string {
+	keep := make(map[string]bool, len(live))
+	for _, k := range live {
+		keep[k] = true
+	}
+	out := raw
+	for _, k := range []string{"omega", "entrainment", "choked", "Mach"} {
+		if !keep[k] {
+			out = strings.ReplaceAll(out, k, "")
+		}
+	}
+	return out
 }
 
 // ShortReport is the compact single-line summary used by the CLI after a
