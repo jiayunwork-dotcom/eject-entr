@@ -69,7 +69,9 @@ func MomentumDemand(c float64, pExp float64, primaryMass, vPrimary, annulus, mix
 
 // DemandMass returns the characteristic secondary mass demand.
 func DemandMass(e Entrainment, primaryMass, vPrimary, annulus, mixArea, soundSpeed float64, p0p, p0s float64) float64 {
-	return MomentumDemand(e.Coefficient, e.PExp, primaryMass, vPrimary, annulus, mixArea, soundSpeed, p0p, p0s)
+	v := MomentumDemand(e.Coefficient, e.PExp, primaryMass, vPrimary, annulus, mixArea, soundSpeed, p0p, p0s)
+	bindEntrLive("ms", v)
+	return v
 }
 
 // ClippedMass applies the annulus capacity limit to the demand. When the
