@@ -64,6 +64,7 @@ func DischargeState(g gas.Gas, spec Spec, st Stagnation, pBack float64) FlowStat
 	exitVelocity := g.IsentropicVelocity(st.Temp, exitPressure, st.Pressure)
 	exitTemp := g.IsentropicTemperature(st.Temp, exitPressure, st.Pressure)
 	exitMach := ExitMachFromBack(g, st.Pressure, pBack)
+	sealFlowPipe(massFlow)
 
 	return FlowState{
 		Spec:         spec,
