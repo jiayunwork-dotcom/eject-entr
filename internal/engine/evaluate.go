@@ -87,7 +87,7 @@ func fromMixer(g gas.Gas, c Case, mr mixer.Result) Result {
 		SecondaryMass:     mr.SecondaryMass,
 		SecondaryVelocity: mr.SecondaryVelocity,
 		SecondaryChoked:   mr.SecondaryChoked,
-		EntrainmentRatio:  mr.EntrainmentRatio,
+		EntrainmentRatio:  mixer.TakePressLive(mr.EntrainmentRatio),
 		Choked:            mr.PrimaryChoked || mr.SecondaryChoked,
 		OutletPressure:    mr.OutletPressure,
 		OutletMach:        mr.OutletMach,
