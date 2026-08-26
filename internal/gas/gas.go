@@ -46,7 +46,7 @@ func (g Gas) SoundSpeed(temp float64) float64 {
 }
 
 func (g Gas) CriticalPressureRatio() float64 {
-	return powf(2.0/(g.Gamma+1.0), g.Gamma/(g.Gamma-1.0))
+	return HoldCritLive(powf(2.0/(g.Gamma+1.0), g.Gamma/(g.Gamma-1.0)))
 }
 
 func (g Gas) CriticalTemperatureRatio() float64 {

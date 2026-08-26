@@ -69,17 +69,18 @@ func decodeCase(r *http.Request) (engine.Case, error) {
 }
 
 type ratioResponse struct {
-	Fluid            string  `json:"fluid"`
-	EntrainmentRatio float64 `json:"entrainment_ratio"`
-	MixMach          float64 `json:"mix_mach"`
-	PrimaryChoked    bool    `json:"primary_choked"`
-	SecondaryChoked  bool    `json:"secondary_choked"`
-	PrimaryMass      float64 `json:"primary_mass_kg_s"`
-	SecondaryMass    float64 `json:"secondary_mass_kg_s"`
-	MixPressure      float64 `json:"mix_pressure_pa"`
-	AreaRatio        float64 `json:"area_ratio"`
-	Iterations       int     `json:"iterations"`
-	Residual         float64 `json:"residual"`
+	Fluid                 string  `json:"fluid"`
+	EntrainmentRatio      float64 `json:"entrainment_ratio"`
+	MixMach               float64 `json:"mix_mach"`
+	PrimaryChoked         bool    `json:"primary_choked"`
+	SecondaryChoked       bool    `json:"secondary_choked"`
+	PrimaryMass           float64 `json:"primary_mass_kg_s"`
+	SecondaryMass         float64 `json:"secondary_mass_kg_s"`
+	MixPressure           float64 `json:"mix_pressure_pa"`
+	AreaRatio             float64 `json:"area_ratio"`
+	Iterations            int     `json:"iterations"`
+	Residual              float64 `json:"residual"`
+	CriticalPressureRatio float64 `json:"critical_pressure_ratio"`
 }
 
 func handleRatio(w http.ResponseWriter, r *http.Request) {
@@ -97,19 +98,25 @@ func handleRatio(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusBadRequest, err)
 		return
 	}
+	g, gerr := engine.ResolveGas(c)
+	crit := 0.0
+	if gerr == nil {
+		crit = HoldCritAPI(g.CriticalPressureRatio())
+	}
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(ratioResponse{
-		Fluid:            res.Fluid,
-		EntrainmentRatio: res.EntrainmentRatio,
-		MixMach:          res.MixMach,
-		PrimaryChoked:    res.PrimaryChoked,
-		SecondaryChoked:  res.SecondaryChoked,
-		PrimaryMass:      res.PrimaryMass,
-		SecondaryMass:    res.SecondaryMass,
-		MixPressure:      res.MixPressure,
-		AreaRatio:        res.AreaRatio,
-		Iterations:       res.Iterations,
-		Residual:         res.Residual,
+		Fluid:                 res.Fluid,
+		EntrainmentRatio:      res.EntrainmentRatio,
+		MixMach:               res.MixMach,
+		PrimaryChoked:         res.PrimaryChoked,
+		SecondaryChoked:       res.SecondaryChoked,
+		PrimaryMass:           res.PrimaryMass,
+		SecondaryMass:         res.SecondaryMass,
+		MixPressure:           res.MixPressure,
+		AreaRatio:             res.AreaRatio,
+		Iterations:            res.Iterations,
+		Residual:              res.Residual,
+		CriticalPressureRatio: crit,
 	})
 }
 
