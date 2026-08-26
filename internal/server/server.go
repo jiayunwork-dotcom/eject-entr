@@ -97,11 +97,12 @@ func handleRatio(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusBadRequest, err)
 		return
 	}
+	omega, mixMach := HoldRatioAPI(res.EntrainmentRatio, res.MixMach)
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(ratioResponse{
 		Fluid:            res.Fluid,
-		EntrainmentRatio: res.EntrainmentRatio,
-		MixMach:          res.MixMach,
+		EntrainmentRatio: omega,
+		MixMach:          mixMach,
 		PrimaryChoked:    res.PrimaryChoked,
 		SecondaryChoked:  res.SecondaryChoked,
 		PrimaryMass:      res.PrimaryMass,

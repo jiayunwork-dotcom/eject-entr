@@ -47,7 +47,9 @@ func Evaluate(c Case) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	return fromMixer(g, c, mr), nil
+	r := fromMixer(g, c, mr)
+	r.EntrainmentRatio, r.MixMach = HoldOmegaLive(r.EntrainmentRatio, r.MixMach)
+	return r, nil
 }
 
 func EvaluateGas(g gas.Gas, c Case) (Result, error) {
