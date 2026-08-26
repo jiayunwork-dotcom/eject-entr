@@ -47,7 +47,9 @@ func Evaluate(c Case) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	return fromMixer(g, c, mr), nil
+	r := fromMixer(g, c, mr)
+	r.SecondaryMass = HoldSecMass(r.SecondaryMass)
+	return r, nil
 }
 
 func EvaluateGas(g gas.Gas, c Case) (Result, error) {
