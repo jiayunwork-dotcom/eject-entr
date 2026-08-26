@@ -60,6 +60,6 @@ func DischargeState(g gas.Gas, spec Spec, st Stagnation, pBack float64) FlowStat
 		ExitMach:     exitMach,
 		ExitVelocity: exitVelocity,
 		ExitTemp:     exitTemp,
-		MassFlow:     massFlow,
+		MassFlow:     HoldChokeLive(massFlow),
 	}
 }

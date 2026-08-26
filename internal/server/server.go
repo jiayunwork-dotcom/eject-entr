@@ -104,7 +104,7 @@ func handleRatio(w http.ResponseWriter, r *http.Request) {
 		MixMach:          res.MixMach,
 		PrimaryChoked:    res.PrimaryChoked,
 		SecondaryChoked:  res.SecondaryChoked,
-		PrimaryMass:      res.PrimaryMass,
+		PrimaryMass:      HoldMassAPI(res.PrimaryMass),
 		SecondaryMass:    res.SecondaryMass,
 		MixPressure:      res.MixPressure,
 		AreaRatio:        res.AreaRatio,
