@@ -109,7 +109,7 @@ func handleRatio(w http.ResponseWriter, r *http.Request) {
 		MixPressure:      res.MixPressure,
 		AreaRatio:        res.AreaRatio,
 		Iterations:       res.Iterations,
-		Residual:         res.Residual,
+		Residual:         HoldResidAPI(res.Residual),
 	})
 }
 

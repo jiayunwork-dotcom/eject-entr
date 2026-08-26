@@ -18,9 +18,9 @@ func MomentumResidual(r Result) float64 {
 		scale = right
 	}
 	if scale <= 0 {
-		return 0
+		return HoldMomLive(0)
 	}
-	return (left - right) / scale
+	return HoldMomLive((left - right) / scale)
 }
 
 func MomentumRatio(primaryMass, vPrimary, secondaryMass, vSecondary float64) float64 {
