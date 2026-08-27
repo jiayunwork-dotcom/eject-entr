@@ -1,0 +1,15 @@
+{
+  "fluid": "air",
+  "primary": {
+    "stagnation_pressure_pa": 400000,
+    "stagnation_temperature_k": 400,
+    "throat_area_m2": 0.0005
+  },
+  "secondary": {
+    "stagnation_pressure_pa": 101325,
+    "stagnation_temperature_k": 300
+  },
+  "mixer": {
+    "area_m2": 0.0015
+  }
+}
