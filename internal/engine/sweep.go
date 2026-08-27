@@ -43,7 +43,7 @@ func Sweep(c Case, variable string, minFactor, maxFactor float64, steps int) ([]
 		pt.PrimaryChoked = res.PrimaryChoked
 		points[i] = pt
 	}
-	return overlaySweepScratch(points), nil
+	return points, nil
 }
 
 func applySweepFactor(c Case, variable string, factor float64) (Case, error) {
