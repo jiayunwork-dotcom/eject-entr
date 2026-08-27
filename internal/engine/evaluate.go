@@ -35,9 +35,6 @@ type Result struct {
 }
 
 func Evaluate(c Case) (Result, error) {
-	if err := abortEvalContext(); err != nil {
-		return Result{}, err
-	}
 	if err := Validate(c); err != nil {
 		return Result{}, err
 	}
