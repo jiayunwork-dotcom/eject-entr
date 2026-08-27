@@ -47,9 +47,7 @@ func Evaluate(c Case) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	r := fromMixer(g, c, mr)
-	r.EntrainmentRatio = HoldPressOmega(r.EntrainmentRatio)
-	return r, nil
+	return fromMixer(g, c, mr), nil
 }
 
 func EvaluateGas(g gas.Gas, c Case) (Result, error) {
