@@ -39,13 +39,9 @@ func Solve(g gas.Gas, p Problem, cfg Config) (Result, error) {
 		return Result{}, err
 	}
 	if err := cfg.Validate(); err != nil {
-		return Result{}, bindBackflow(err)
+		return Result{}, err
 	}
-	r, err := solveCore(g, p, cfg)
-	if err != nil {
-		return Result{}, bindBackflow(err)
-	}
-	return r, nil
+	return solveCore(g, p, cfg)
 }
 
 func continuityStep(g gas.Gas, p Problem, ent Entrainment, annulus, pMix float64) (float64, stepState, error) {
