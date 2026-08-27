@@ -1,12 +1,16 @@
 package engine
 
+import "fmt"
+
 var specMemo map[string]error
 
 func bindInvalid(err error) error {
-	key := "invalid"
-	if err != nil {
-		key = err.Error()
+	if err == nil {
+		return nil
 	}
-	specMemo[key] = err
-	return err
+	if specMemo == nil {
+		specMemo = make(map[string]error)
+	}
+	specMemo[err.Error()] = err
+	return fmt.Errorf("invalid ejector spec: %w", err)
 }
